@@ -87,7 +87,7 @@ export default function MemberProfilePage() {
             strapColor="#171717"
             strapLength={0.58}
             strapWidth={0.64}
-            size={0.7}
+            size={0.82}
             gravity={0.9}
             damping={0.58}
             elasticity={0.48}
@@ -98,7 +98,6 @@ export default function MemberProfilePage() {
           />
         </motion.div>
 
-        <p className="member-hint">DRAG THE CARD TO INTERACT</p>
 
         {member.media.length > 0 && (
           <motion.section
