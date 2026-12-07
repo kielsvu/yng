@@ -22,17 +22,16 @@ const sharedBand = '/assets/bandd.png'
 
 const members: Record<string, Member> = {
   ykiel: {
-  name: 'YKIEL',
-  image: '/assets/profile.png',
-  backImage: '/assets/ykiel-back.png',
-  media: [
-    {
-      type: 'video',
-      src: '/thingz/ykiel.mp4',
-      alt: 'YKIEL video',
-    },
-  ],
-  },
+    name: 'YKIEL',
+    image: '/assets/profile.png',
+    backImage: '/assets/ykiel-back.png',
+    media: [
+      {
+        type: 'video',
+        src: '/thingz/ykiel.mp4',
+        alt: 'YKIEL video',
+      },
+    ],
   },
   yjhn: {
     name: 'YJHN',
