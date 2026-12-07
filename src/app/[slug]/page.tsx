@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import Lanyard from '@/components/band/Lanyard'
 
@@ -43,6 +44,38 @@ const members: Record<string, Member> = {
 export default function MemberProfilePage() {
   const { slug } = useParams<{ slug: string }>()
   const member = members[slug]
+  const galleryRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const gallery = galleryRef.current
+    if (!gallery) return
+
+    const videos = gallery.querySelectorAll('video')
+
+    videos.forEach(video => video.pause())
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          const video = entry.target as HTMLVideoElement
+
+          if (entry.isIntersecting) {
+            void video.play().catch(() => {})
+          } else {
+            video.pause()
+          }
+        })
+      },
+      { threshold: 0.25 }
+    )
+
+    videos.forEach(video => observer.observe(video))
+
+    return () => {
+      observer.disconnect()
+      videos.forEach(video => video.pause())
+    }
+  }, [slug, member])
 
   if (!member) {
     return (
@@ -121,15 +154,15 @@ export default function MemberProfilePage() {
               <h2>Gallery<span>.</span></h2>
             </div>
 
-            <div className="member-gallery-grid">
+            <div className="member-gallery-grid" ref={galleryRef}>
               {member.media.map((item, index) => (
                 <figure className="member-media-item" key={`${item.src}-${index}`}>
                   {item.type === 'image' ? (
                     <Image
                       src={item.src}
                       alt={item.alt}
-                      width={900}
-                      height={1100}
+                      width={1600}
+                      height={900}
                       sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 360px"
                       className="member-media-image"
                     />
@@ -137,7 +170,10 @@ export default function MemberProfilePage() {
                     <video
                       className="member-media-video"
                       controls
+                      muted
+                      autoPlay
                       playsInline
+                      loop
                       preload="metadata"
                       aria-label={item.alt}
                     >
