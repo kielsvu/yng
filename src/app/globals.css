@@ -250,9 +250,9 @@ input, textarea {
 .member-heading .ys-eyebrow { margin-bottom: 12px; }
 .member-heading h1 { font-size: clamp(38px, 6vw, 58px); }
 .member-lanyard {
-  width: min(100%, 560px);
-  height: clamp(340px, 57vh, 510px);
-  margin: -2px auto 0;
+  width: min(100%, 640px);
+  height: clamp(390px, 66vh, 570px);
+  margin: -8px auto 0;
   position: relative;
 }
 .member-lanyard-canvas {
@@ -286,9 +286,9 @@ input, textarea {
   .member-heading { margin-top: 18px; }
   .member-heading h1 { font-size: 42px; }
   .member-lanyard {
-    width: min(100%, 390px);
-    height: clamp(300px, 47svh, 370px);
-    margin-top: -4px;
+    width: min(100%, 440px);
+    height: clamp(370px, 58svh, 460px);
+    margin-top: -10px;
   }
   .member-hint { margin-top: 0; }
   .yng-footer, .member-footer {
@@ -302,7 +302,7 @@ input, textarea {
   .ys-avatar-wrap { width: 78px; }
   .ys-member-name { font-size: 10px; }
   .ys-member-link { font-size: 6px; }
-  .member-lanyard { height: 290px; }
+  .member-lanyard { height: 350px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
