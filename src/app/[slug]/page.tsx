@@ -25,13 +25,13 @@ const members: Record<string, Member> = {
   yjhn: {
     name: 'YJHN',
     image: '/assets/PP.png',
-    backImage: '/assets/yjhn-back.png',
+    backImage: '/assets/back.png',
     media: [],
   },
   ykiel: {
     name: 'YKIEL',
     image: '/assets/profile.png',
-    backImage: '/assets/ykiel-back.png',
+    backImage: '/assets/back.png',
     media: [
       {
         type: 'video',
@@ -43,7 +43,7 @@ const members: Record<string, Member> = {
   ysam: {
     name: 'YSAM',
     image: '/assets/PP2.png',
-    backImage: '/assets/ysam-back.png',
+    backImage: '/assets/back.png',
     media: [],
   },
 }
