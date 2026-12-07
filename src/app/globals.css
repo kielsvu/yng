@@ -255,8 +255,8 @@ input, textarea {
 .member-heading .ys-eyebrow { margin-bottom: 12px; }
 .member-heading h1 { font-size: clamp(38px, 6vw, 58px); }
 .member-lanyard {
-  width: min(100%, 640px);
-  height: clamp(390px, 66vh, 570px);
+  width: min(100%, 700px);
+  height: clamp(560px, 78vh, 700px);
   margin: -150px auto 0;
   position: relative;
   z-index: 0;
@@ -292,8 +292,8 @@ input, textarea {
   .member-heading { margin-top: 12px; }
   .member-heading h1 { font-size: 42px; }
   .member-lanyard {
-    width: min(100%, 440px);
-    height: clamp(370px, 58svh, 460px);
+    width: min(100%, 480px);
+    height: clamp(540px, 72svh, 640px);
     margin-top: -150px;
   }
   .member-hint { margin-top: 0; }
@@ -308,7 +308,7 @@ input, textarea {
   .ys-avatar-wrap { width: 78px; }
   .ys-member-name { font-size: 10px; }
   .ys-member-link { font-size: 6px; }
-  .member-lanyard { height: 350px; margin-top: -142px; }
+  .member-lanyard { height: 520px; margin-top: -142px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -433,4 +433,8 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   .skeleton-line::after, .skeleton-card::after, .skeleton-caption::after { animation: none; }
   .route-loading, .ys-member, .member-back, .yng-wordmark, .member-media-item { transition: none; }
+}
+
+.member-lanyard .lanyard {
+  overflow: visible;
 }
