@@ -5,8 +5,8 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 
 const members = [
-  { slug: 'ykiel', name: 'YKIEL', image: '/assets/profile.png' },
   { slug: 'yjhn', name: 'YJHN', image: '/assets/PP.png' },
+  { slug: 'ykiel', name: 'YKIEL', image: '/assets/profile.png' },
   { slug: 'ysam', name: 'YSAM', image: '/assets/PP2.png' },
 ]
 
