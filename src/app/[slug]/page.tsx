@@ -66,7 +66,7 @@ export default function MemberProfilePage() {
           className="member-heading"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.28, ease: 'easeOut' }}
         >
           <p className="ys-eyebrow">YNG WORLDWIDE · MEMBER PROFILE</p>
           <h1>{member.name}</h1>
@@ -76,7 +76,7 @@ export default function MemberProfilePage() {
           className="member-lanyard"
           initial={{ opacity: 0, scale: 0.96, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.34, delay: 0.03, ease: 'easeOut' }}
         >
           <Lanyard
             frontImage={member.image}
@@ -85,9 +85,9 @@ export default function MemberProfilePage() {
             finish="glossy"
             cardColor="#111111"
             strapColor="#171717"
-            strapLength={0.43}
-            strapWidth={0.58}
-            size={0.56}
+            strapLength={0.58}
+            strapWidth={0.64}
+            size={0.7}
             gravity={0.9}
             damping={0.58}
             elasticity={0.48}
@@ -107,7 +107,7 @@ export default function MemberProfilePage() {
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
           >
             <div className="member-gallery-heading">
               <p className="ys-eyebrow">PERSONAL COLLECTION</p>
