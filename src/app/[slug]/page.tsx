@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { motion } from 'framer-motion'
 import Lanyard from '@/components/band/Lanyard'
 
@@ -59,36 +60,70 @@ function formatTime(time: number) {
 function MemberVideo({ src, alt }: { src: string; alt: string }) {
   const playerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const progressRef = useRef<HTMLInputElement>(null)
 
   const [playing, setPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [fullscreen, setFullscreen] = useState(false)
 
-  const togglePlayback = useCallback(() => {
+  const togglePlayback = useCallback(async () => {
     const video = videoRef.current
     if (!video) return
 
-    if (video.paused) {
-      void video.play().catch(() => {})
-    } else {
-      video.pause()
+    try {
+      if (video.paused) {
+        video.muted = false
+        await video.play()
+      } else {
+        video.pause()
+      }
+    } catch (error) {
+      console.error('Video playback failed:', error)
     }
   }, [])
 
   const toggleFullscreen = useCallback(async () => {
     const player = playerRef.current
-    if (!player) return
+    const video = videoRef.current
+
+    if (!player || !video) return
+
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null
+      webkitExitFullscreen?: () => Promise<void> | void
+    }
+
+    const element = player as HTMLDivElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void
+    }
+
+    const isFullscreen =
+      document.fullscreenElement === player ||
+      doc.webkitFullscreenElement === player
 
     try {
-      if (document.fullscreenElement === player) {
-        await document.exitFullscreen()
-      } else if (player.requestFullscreen) {
-        await player.requestFullscreen()
+      if (isFullscreen) {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen()
+        } else if (doc.webkitExitFullscreen) {
+          await doc.webkitExitFullscreen()
+        }
+        return
       }
-    } catch {
-      // Fullscreen may be unavailable in some browsers.
+
+      if (player.requestFullscreen) {
+        await player.requestFullscreen()
+      } else if (element.webkitRequestFullscreen) {
+        await element.webkitRequestFullscreen()
+      } else {
+        const mobileVideo = video as HTMLVideoElement & {
+          webkitEnterFullscreen?: () => void
+        }
+
+        mobileVideo.webkitEnterFullscreen?.()
+      }
+    } catch (error) {
+      console.error('Fullscreen failed:', error)
     }
   }, [])
 
@@ -104,55 +139,53 @@ function MemberVideo({ src, alt }: { src: string; alt: string }) {
     const video = videoRef.current
     if (!video) return
 
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            void video.play().catch(() => {})
-          } else {
-            video.pause()
-          }
-        })
-      },
-      { threshold: 0.25 }
-    )
-
-    observer.observe(video)
+    // Always start paused. Do not autoplay when the video enters view.
+    video.pause()
+    video.muted = false
 
     return () => {
-      observer.disconnect()
       video.pause()
     }
   }, [src])
 
   useEffect(() => {
     const handleFullscreenChange = () => {
-      setFullscreen(document.fullscreenElement === playerRef.current)
+      const doc = document as Document & {
+        webkitFullscreenElement?: Element | null
+      }
+
+      setFullscreen(
+        document.fullscreenElement === playerRef.current ||
+        doc.webkitFullscreenElement === playerRef.current
+      )
     }
 
     document.addEventListener('fullscreenchange', handleFullscreenChange)
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange)
 
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange)
+      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange)
     }
   }, [])
 
   return (
     <div
-      className={`member-video-player${fullscreen ? ' is-fullscreen' : ''}`}
       ref={playerRef}
+      className={`member-video-player${fullscreen ? ' is-fullscreen' : ''}`}
     >
       <video
         ref={videoRef}
         className="member-media-video"
-        muted
-        autoPlay
+        muted={false}
+        autoPlay={false}
         playsInline
         loop
         preload="metadata"
         controls={false}
         disablePictureInPicture
         disableRemotePlayback
+        onClick={togglePlayback}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onTimeUpdate={event =>
@@ -170,6 +203,17 @@ function MemberVideo({ src, alt }: { src: string; alt: string }) {
         Your browser does not support video playback.
       </video>
 
+      {!playing && (
+        <button
+          type="button"
+          className="member-video-center-play"
+          onClick={togglePlayback}
+          aria-label="Play video"
+        >
+          ▶
+        </button>
+      )}
+
       <div className="member-video-controls">
         <button
           type="button"
@@ -185,7 +229,6 @@ function MemberVideo({ src, alt }: { src: string; alt: string }) {
         </span>
 
         <input
-          ref={progressRef}
           className="member-video-progress"
           type="range"
           min={0}
@@ -198,7 +241,7 @@ function MemberVideo({ src, alt }: { src: string; alt: string }) {
             '--video-progress': `${
               duration > 0 ? (currentTime / duration) * 100 : 0
             }%`,
-          } as React.CSSProperties}
+          } as CSSProperties}
         />
 
         <span className="member-video-time">
@@ -339,4 +382,5 @@ export default function MemberProfilePage() {
       </footer>
     </main>
   )
-}
+    }
+      
