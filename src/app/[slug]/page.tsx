@@ -22,6 +22,12 @@ type Member = {
 const sharedBand = '/assets/bandd.png'
 
 const members: Record<string, Member> = {
+  yjhn: {
+    name: 'YJHN',
+    image: '/assets/PP.png',
+    backImage: '/assets/yjhn-back.png',
+    media: [],
+  },
   ykiel: {
     name: 'YKIEL',
     image: '/assets/profile.png',
@@ -34,12 +40,6 @@ const members: Record<string, Member> = {
       },
     ],
   },
-  yjhn: {
-    name: 'YJHN',
-    image: '/assets/PP.png',
-    backImage: '/assets/yjhn-back.png',
-    media: [],
-  },
   ysam: {
     name: 'YSAM',
     image: '/assets/PP2.png',
@@ -47,7 +47,7 @@ const members: Record<string, Member> = {
     media: [],
   },
 }
-
+  
 function formatTime(time: number) {
   if (!Number.isFinite(time)) return '0:00'
 
