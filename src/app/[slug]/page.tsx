@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import Lanyard from '@/components/band/Lanyard'
 
@@ -47,24 +47,66 @@ const members: Record<string, Member> = {
   },
 }
 
-export default function MemberProfilePage() {
-  const { slug } = useParams<{ slug: string }>()
-  const member = members[slug]
-  const galleryRef = useRef<HTMLDivElement>(null)
+function formatTime(time: number) {
+  if (!Number.isFinite(time)) return '0:00'
+
+  const minutes = Math.floor(time / 60)
+  const seconds = Math.floor(time % 60)
+
+  return `${minutes}:${String(seconds).padStart(2, '0')}`
+}
+
+function MemberVideo({ src, alt }: { src: string; alt: string }) {
+  const playerRef = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const progressRef = useRef<HTMLInputElement>(null)
+
+  const [playing, setPlaying] = useState(false)
+  const [currentTime, setCurrentTime] = useState(0)
+  const [duration, setDuration] = useState(0)
+  const [fullscreen, setFullscreen] = useState(false)
+
+  const togglePlayback = useCallback(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    if (video.paused) {
+      void video.play().catch(() => {})
+    } else {
+      video.pause()
+    }
+  }, [])
+
+  const toggleFullscreen = useCallback(async () => {
+    const player = playerRef.current
+    if (!player) return
+
+    try {
+      if (document.fullscreenElement === player) {
+        await document.exitFullscreen()
+      } else if (player.requestFullscreen) {
+        await player.requestFullscreen()
+      }
+    } catch {
+      // Fullscreen may be unavailable in some browsers.
+    }
+  }, [])
+
+  const seekVideo = (value: number) => {
+    const video = videoRef.current
+    if (!video) return
+
+    video.currentTime = value
+    setCurrentTime(value)
+  }
 
   useEffect(() => {
-    const gallery = galleryRef.current
-    if (!gallery) return
-
-    const videos = gallery.querySelectorAll('video')
-
-    videos.forEach(video => video.pause())
+    const video = videoRef.current
+    if (!video) return
 
     const observer = new IntersectionObserver(
       entries => {
         entries.forEach(entry => {
-          const video = entry.target as HTMLVideoElement
-
           if (entry.isIntersecting) {
             void video.play().catch(() => {})
           } else {
@@ -75,20 +117,121 @@ export default function MemberProfilePage() {
       { threshold: 0.25 }
     )
 
-    videos.forEach(video => observer.observe(video))
+    observer.observe(video)
 
     return () => {
       observer.disconnect()
-      videos.forEach(video => video.pause())
+      video.pause()
     }
-  }, [slug, member])
+  }, [src])
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setFullscreen(document.fullscreenElement === playerRef.current)
+    }
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange)
+
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange)
+    }
+  }, [])
+
+  return (
+    <div
+      className={`member-video-player${fullscreen ? ' is-fullscreen' : ''}`}
+      ref={playerRef}
+    >
+      <video
+        ref={videoRef}
+        className="member-media-video"
+        muted
+        autoPlay
+        playsInline
+        loop
+        preload="metadata"
+        controls={false}
+        disablePictureInPicture
+        disableRemotePlayback
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={event =>
+          setCurrentTime(event.currentTarget.currentTime)
+        }
+        onLoadedMetadata={event =>
+          setDuration(event.currentTarget.duration || 0)
+        }
+        onDurationChange={event =>
+          setDuration(event.currentTarget.duration || 0)
+        }
+        aria-label={alt}
+      >
+        <source src={src} type="video/mp4" />
+        Your browser does not support video playback.
+      </video>
+
+      <div className="member-video-controls">
+        <button
+          type="button"
+          className="member-video-button"
+          onClick={togglePlayback}
+          aria-label={playing ? 'Pause video' : 'Play video'}
+        >
+          {playing ? 'Ⅱ' : '▶'}
+        </button>
+
+        <span className="member-video-time">
+          {formatTime(currentTime)}
+        </span>
+
+        <input
+          ref={progressRef}
+          className="member-video-progress"
+          type="range"
+          min={0}
+          max={duration || 0}
+          step={0.1}
+          value={Math.min(currentTime, duration || 0)}
+          onChange={event => seekVideo(Number(event.target.value))}
+          aria-label="Video progress"
+          style={{
+            '--video-progress': `${
+              duration > 0 ? (currentTime / duration) * 100 : 0
+            }%`,
+          } as React.CSSProperties}
+        />
+
+        <span className="member-video-time">
+          {formatTime(duration)}
+        </span>
+
+        <button
+          type="button"
+          className="member-video-button fullscreen-button"
+          onClick={toggleFullscreen}
+          aria-label={fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+        >
+          {fullscreen ? '⤢' : '⛶'}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export default function MemberProfilePage() {
+  const { slug } = useParams<{ slug: string }>()
+  const member = members[slug]
 
   if (!member) {
     return (
       <main className="member-page">
         <header className="member-header">
-          <Link href="/" className="yng-wordmark">YNG<span>.</span></Link>
-          <Link href="/" className="member-back">← <span>BACK TO Y’S</span></Link>
+          <Link href="/" className="yng-wordmark">
+            YNG<span>.</span>
+          </Link>
+          <Link href="/" className="member-back">
+            ← <span>BACK TO Y’S</span>
+          </Link>
         </header>
 
         <section className="member-content">
@@ -102,8 +245,12 @@ export default function MemberProfilePage() {
   return (
     <main className="member-page">
       <header className="member-header">
-        <Link href="/" className="yng-wordmark">YNG<span>.</span></Link>
-        <Link href="/" className="member-back">← <span>BACK TO Y’S</span></Link>
+        <Link href="/" className="yng-wordmark">
+          YNG<span>.</span>
+        </Link>
+        <Link href="/" className="member-back">
+          ← <span>BACK TO Y’S</span>
+        </Link>
       </header>
 
       <section className="member-content">
@@ -145,47 +292,39 @@ export default function MemberProfilePage() {
           />
         </motion.div>
 
-
         {member.media.length > 0 && (
           <motion.section
             className="member-gallery"
             aria-label={`${member.name} media gallery`}
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
           >
             <div className="member-gallery-heading">
-              <p className="ys-eyebrow">PERSONAL COLLECTION</p>
-              <h2>Gallery<span>.</span></h2>
+              <div>
+                <p className="ys-eyebrow">PERSONAL COLLECTION</p>
+                <h2>Gallery<span>.</span></h2>
+              </div>
             </div>
 
-            <div className="member-gallery-grid" ref={galleryRef}>
+            <div className="member-gallery-grid">
               {member.media.map((item, index) => (
-                <figure className="member-media-item" key={`${item.src}-${index}`}>
+                <figure
+                  className="member-media-item"
+                  key={`${item.src}-${index}`}
+                >
                   {item.type === 'image' ? (
                     <Image
                       src={item.src}
                       alt={item.alt}
                       width={1600}
                       height={900}
-                      sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 360px"
+                      sizes="(max-width: 1200px) 100vw, 1100px"
                       className="member-media-image"
                     />
                   ) : (
-                    <video
-                      className="member-media-video"
-                      controls
-                      muted
-                      autoPlay
-                      playsInline
-                      loop
-                      preload="metadata"
-                      aria-label={item.alt}
-                    >
-                      <source src={item.src} />
-                      Your browser does not support video playback.
-                    </video>
+                    <MemberVideo src={item.src} alt={item.alt} />
                   )}
                 </figure>
               ))}
