@@ -354,7 +354,7 @@ input, textarea {
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 13px;
   background: rgba(255,255,255,0.035);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 9;
 }
 .member-media-image,
 .member-media-video {
@@ -362,6 +362,7 @@ input, textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: inherit;
 }
 .member-media-video {
   background: #050505;
@@ -377,6 +378,7 @@ input, textarea {
   }
   .member-gallery-grid { gap: 8px; }
   .member-media-item { border-radius: 9px; }
+  .member-media-image, .member-media-video { border-radius: inherit; }
 }
 
 html { scroll-behavior: smooth; }
