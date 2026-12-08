@@ -1,10 +1,12 @@
 .lanyard {
   display: block;
-  overflow: hidden;
+  position: relative;
+  overflow: visible !important;
 }
 
 .lanyard-canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
+  overflow: visible !important;
 }
