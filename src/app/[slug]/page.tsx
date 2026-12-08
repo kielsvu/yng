@@ -47,7 +47,7 @@ const members: Record<string, Member> = {
     media: [],
   },
 }
-  
+
 function formatTime(time: number) {
   if (!Number.isFinite(time)) return '0:00'
 
@@ -139,7 +139,6 @@ function MemberVideo({ src, alt }: { src: string; alt: string }) {
     const video = videoRef.current
     if (!video) return
 
-    // Always start paused. Do not autoplay when the video enters view.
     video.pause()
     video.muted = false
 
@@ -307,12 +306,8 @@ export default function MemberProfilePage() {
           <h1>{member.name}</h1>
         </motion.div>
 
-        <motion.div
-          className="member-lanyard"
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.34, delay: 0.03, ease: 'easeOut' }}
-        >
+        {/* Keep the canvas in a stable, non-animated container. */}
+        <div className="member-lanyard">
           <Lanyard
             frontImage={member.image}
             backImage={member.backImage}
@@ -333,7 +328,7 @@ export default function MemberProfilePage() {
             intro
             className="member-lanyard-canvas"
           />
-        </motion.div>
+        </div>
 
         {member.media.length > 0 && (
           <motion.section
@@ -382,5 +377,4 @@ export default function MemberProfilePage() {
       </footer>
     </main>
   )
-    }
-      
+}
