@@ -346,33 +346,16 @@ img, video, canvas {
 
 .member-lanyard {
   width: min(100%, 700px);
-  height: clamp(580px, 75vw, 740px);
+  height: 740px;
   margin: -150px auto 0;
   position: relative;
-  z-index: 1;
-  overflow: visible !important;
-  flex-shrink: 0;
-  pointer-events: auto;
+  z-index: 0;
 }
 
 .member-lanyard-canvas {
   width: 100%;
   height: 100%;
-  overflow: visible !important;
-}
-
-.member-lanyard .lanyard {
-  overflow: visible !important;
-}
-
-.member-lanyard canvas {
-  max-width: none;
-}
-
-.member-hint {
-  font-size: 8px;
-  color: rgba(255,255,255,0.28);
-  margin-top: -2px;
+  overflow: visible;
 }
 
 /* Gallery */
