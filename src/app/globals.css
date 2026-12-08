@@ -345,9 +345,10 @@ img, video, canvas {
 /* Lanyard */
 
 .member-lanyard {
-  width: min(100%, 700px);
-  height: 740px;
-  margin: -150px auto 0;
+  width: min(100%, 920px);
+  height: 920px;
+  margin: -170px auto 0;
+  overflow: hidden;
   position: relative;
   z-index: 0;
 }
@@ -355,7 +356,7 @@ img, video, canvas {
 .member-lanyard-canvas {
   width: 100%;
   height: 100%;
-  overflow: visible;
+  overflow: hidden;
 }
 
 /* Gallery */
@@ -609,7 +610,9 @@ img, video, canvas {
 
 @media (max-width: 900px) {
   .member-lanyard {
-    width: min(100%, 620px);
+    width: min(100%, 780px);
+    height: 860px;
+    margin-top: -160px;
   }
 
   .member-gallery {
@@ -668,9 +671,9 @@ img, video, canvas {
   }
 
   .member-lanyard {
-    width: min(100%, 480px);
-    height: 700px;
-    margin-top: -140px;
+    width: min(100%, 580px);
+    height: 830px;
+    margin-top: -150px;
   }
 
   .member-gallery {
@@ -749,8 +752,8 @@ img, video, canvas {
   }
 
   .member-lanyard {
-    height: 680px;
-    margin-top: -135px;
+    height: 800px;
+    margin-top: -145px;
   }
 
   .member-video-controls {
