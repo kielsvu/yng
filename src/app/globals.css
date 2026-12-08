@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap');
 
 @tailwind base;
@@ -311,18 +312,36 @@ input, textarea {
   font-size: clamp(38px, 6vw, 58px);
 }
 
+/* Stable lanyard canvas container */
+
 .member-lanyard {
+  display: block;
   width: min(100%, 700px);
   height: 740px;
+  min-height: 740px;
+  flex: 0 0 740px;
   margin: -150px auto 0;
   position: relative;
-  z-index: 0;
+  z-index: 2;
+  isolation: isolate;
+  overflow: visible;
+  contain: layout;
 }
 
 .member-lanyard-canvas {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+  display: block;
+  position: relative;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100%;
+  overflow: visible !important;
+}
+
+.member-lanyard canvas,
+.member-lanyard-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .member-lanyard .lanyard {
@@ -631,6 +650,8 @@ input, textarea {
   .member-lanyard {
     width: min(100%, 480px);
     height: 700px;
+    min-height: 700px;
+    flex-basis: 700px;
     margin-top: -140px;
   }
 
@@ -693,6 +714,8 @@ input, textarea {
 
   .member-lanyard {
     height: 680px;
+    min-height: 680px;
+    flex-basis: 680px;
     margin-top: -135px;
   }
 }
@@ -803,4 +826,4 @@ input, textarea {
   .skeleton-caption::after {
     animation: none;
   }
-}
+  }
