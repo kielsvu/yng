@@ -26,7 +26,13 @@ const members: Record<string, Member> = {
     name: 'YJHN',
     image: '/assets/PP3.png',
     backImage: '/assets/back.png',
-    media: [],
+    media: [
+      {
+        type: 'image',
+        src: '/thingz/yjhn.png',
+        alt: 'YJHN IMAGE',
+      },
+    ],
   },
   ykiel: {
     name: 'YKIEL',
@@ -34,9 +40,9 @@ const members: Record<string, Member> = {
     backImage: '/assets/back.png',
     media: [
       {
-        type: 'video',
-        src: '/thingz/ykiel.mp4',
-        alt: 'YKIEL video',
+        type: 'image',
+        src: '/thingz/ykiel.png',
+        alt: 'YKIEL IMAGE',
       },
     ],
   },
@@ -44,7 +50,13 @@ const members: Record<string, Member> = {
     name: 'YSAM',
     image: '/assets/PP2.png',
     backImage: '/assets/back.png',
-    media: [],
+    media: [
+      {
+        type: 'image',
+        src: '/thingz/ysam.png',
+        alt: 'YSAM IMAGE',
+      },
+    ],
   },
 }
 
