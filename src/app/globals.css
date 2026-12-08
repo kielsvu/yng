@@ -128,7 +128,7 @@ img, video, canvas {
 }
 
 .yng-wordmark span {
-  color: #b99be8;
+  color: #D4D4D4;
 }
 
 .yng-header-note,
@@ -167,7 +167,7 @@ img, video, canvas {
 }
 
 .ys-eyebrow {
-  color: #a68acb;
+  color: #D4D4D4;
   font-size: 9px;
   line-height: 1.5;
   margin-bottom: 13px;
@@ -222,7 +222,7 @@ img, video, canvas {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(212,212,212,0.1);
 }
 
 .ys-avatar-ring {
